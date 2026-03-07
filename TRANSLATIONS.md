@@ -31,3 +31,50 @@ If you notice spelling or grammar errors, typos, or opportunities for better phr
 ### Broken links
 
 When tests find broken links, try to fix them across all translations. Ideally, only update the linked URLs, so that translation changes will definitely not be necessary.
+
+---
+
+## Additional Translation Guidelines
+
+The following recommendations help maintain consistency and avoid common issues when contributing translations.
+
+### Do not modify JSON keys
+
+When translating language files, **only translate the string values** and do not rename or modify the JSON keys.
+
+Example:
+
+Correct:
+{
+"action.save": "Guardar"
+}
+
+Incorrect:
+{
+"guardar": "Guardar"
+}
+
+
+Changing keys may break references used by the application.
+
+### Language file naming
+
+Translation filenames should match the locale `code` / `file` entries defined in `packages/hoppscotch-common/languages.json`.
+
+These filenames are typically lowercase locale identifiers such as:
+
+- `en.json`
+- `pt-br.json`
+- `zh-cn.json`
+
+### Keeping translations updated
+
+When new keys are added to `en.json`, translators should update their language files accordingly. Missing keys may result in untranslated English text appearing in the interface.
+
+### Testing translations locally
+
+Before submitting a pull request, it is recommended to verify translations locally when possible:
+
+1. Run the development server.
+2. Switch to the translated language in the interface.
+3. Confirm that translated text appears correctly and the JSON structure remains valid.
